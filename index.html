@@ -1,37 +1,46 @@
+html
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AbleSign Video B_oe25p6o2M</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
-    iframe {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      border: none;
-    }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    #player { width: 100%; height: 100%; }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://www.youtube-nocookie.com"
-    title="YouTube video player"
-    allow="autoplay; encrypted-media; fullscreen"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
+  <div id="player"></div>
+
+  <script src="https://youtube.com"></script>
+  <script>
+    var player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: 'B_oe25p6o2M', // Replace with your YouTube Video ID
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: function(event) {
+            event.target.playVideo();
+          }
+        }
+      });
+    }
+
+    // Unmute on any click or Fire TV remote button press
+    function unmuteVideo() {
+      if (player && player.isMuted()) {
+        player.unMute();
+        player.setVolume(100);
+      }
+    }
+    window.addEventListener('click', unmuteVideo);
+    window.addEventListener('keydown', unmuteVideo);
+  </script>
 </body>
 </html>
